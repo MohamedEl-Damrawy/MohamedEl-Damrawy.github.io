@@ -187,6 +187,14 @@
   .p-stats-note{max-width:520px;margin:10px 0 20px;font-family:'JetBrains Mono',monospace;font-size:9px;
     letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2);line-height:1.7}
   .p-stats-note b{color:#9A9A94;font-weight:400}
+  .p-deliv{display:flex;flex-wrap:wrap;gap:0;max-width:520px;margin:0 0 18px;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+  .p-deliv span{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+    color:#A9A8A2;padding:11px 16px 11px 0;margin-right:16px;border-right:1px solid var(--rule-2)}
+  .p-deliv span:last-child{border-right:0;margin-right:0}
+  .p-scope{max-width:520px;margin:0 0 20px;padding-left:12px;border-left:2px solid var(--acid);
+    font-size:12px;line-height:1.75;color:#8E8E88}
+  .p-scope b{display:block;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--acid);font-weight:400;margin-bottom:5px}
 
   .p-link i{font-style:normal;transition:transform .35s}
   .p-link:hover i{transform:translate(2px,-2px)}
@@ -428,7 +436,7 @@
           <div class="sec-label"><b>01</b> / Selected work</div>
           <h2><span class="mask"><span>Two builds</span></span></h2>
         </div>
-        <p class="sec-note">One is a six-person computer-vision system for a factory line. One is a solo behaviour study of a fitness app's users.</p>
+        <p class="sec-note">Two kinds of work, deliberately: a six-person computer-vision system measured against published metrics, and a solo behaviour study that ends in a dashboard someone can act on.</p>
       </div>
 
       <article class="project reveal">
@@ -466,21 +474,25 @@
 
       <article class="project reveal">
         <div>
-          <div class="p-top"><span class="p-idx">02</span><span class="p-meta">Personal project · 03.2026 to 04.2026 · solo</span></div>
+          <div class="p-top"><span class="p-idx">02</span><span class="p-meta">Solo analysis · 03.2026 to 04.2026</span></div>
           <h3>Fitness app <span class="outline">behaviour</span></h3>
           <p class="p-body">
-            Where engagement rises, where it drops off, and which workout modules bring people back.
-            <b>Pandas</b> for the cleaning and feature work, Python for the exploration, and a
-            <b>Power BI</b> dashboard at the end so the findings could be read by someone who never
-            opens a notebook.
+            Where does engagement rise, where does it fall away, and which workout modules bring people
+            back? A solo end-to-end analysis: <b>pandas</b> for the cleaning and feature work, Python for
+            the exploration, and an <b>interactive Power BI dashboard</b> at the end so the findings could
+            be read by someone who never opens a notebook.
           </p>
+          <div class="p-deliv">
+            <span>Cleaned dataset</span><span>EDA</span><span>KPI dashboard</span><span>Written findings</span>
+          </div>
           <ul class="p-list">
-            <li>Cleaned raw app data and engineered features, including invalid-record handling.</li>
-            <li>EDA across workout modules, goals and user activity to find behavioural patterns.</li>
-            <li>Matplotlib, Seaborn and Plotly for the analysis; Power BI for the KPI dashboard.</li>
-            <li>Focused on retention-related behaviour and the factors behind drop-off.</li>
+            <li>Cleaned and preprocessed the raw app data, with <b>invalid-record handling</b> and the feature engineering the analysis depends on.</li>
+            <li>Exploratory analysis across <b>workout modules, goals and activity level</b> to isolate the behaviour that precedes a drop-off.</li>
+            <li>Built the <b>Power BI</b> dashboard for the KPIs, with Matplotlib, Seaborn and Plotly behind the analysis.</li>
+            <li>Written up so a product reader can follow the finding without reading code.</li>
           </ul>
-          <div class="tags"><span>Python</span><span>Pandas</span><span>Power BI</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span></div>
+          <p class="p-scope"><b>Scope note</b> An analysis, not a model. The data is observational app usage, so the deliverable is a decision-ready dashboard rather than an accuracy score.</p>
+                    <div class="tags"><span>Python</span><span>Pandas</span><span>Power BI</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span></div>
         </div>
         <div class="p-vis">
           <span class="num">Fig. 02</span>
