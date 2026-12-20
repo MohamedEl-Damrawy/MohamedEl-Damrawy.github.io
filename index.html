@@ -523,7 +523,25 @@
   const io = new IntersectionObserver(es => {
     es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.reveal, .sec-head').forEach(el => io.observe(el));
+  document.querySelectorAll('.reveal, .sec-head, .mask').forEach(el => io.observe(el));
+
+  /* safety sweep: anything the observer skipped (jumped scroll, restored position,
+     deep link, short viewport) still gets its final frame */
+  let sweepQueued = false;
+  function sweep(){
+    if (sweepQueued) return;
+    sweepQueued = true;
+    requestAnimationFrame(() => {
+      sweepQueued = false;
+      const limit = innerHeight * .94;
+      document.querySelectorAll('.reveal:not(.in), .sec-head:not(.in), .mask:not(.in)').forEach(el => {
+        if (el.getBoundingClientRect().top < limit) el.classList.add('in');
+      });
+    });
+  }
+  addEventListener('scroll', sweep, {passive:true});
+  addEventListener('load', sweep);
+  setTimeout(sweep, 400);
 
   /* scroll progress */
   const bar = document.getElementById('bar');
