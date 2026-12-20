@@ -3,12 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohamed El-Damrawy — Data Science & Machine Learning</title>
-<meta name="description" content="Mohamed El-Damrawy, data science and machine learning student at Mansoura University. PCB defect detection with YOLO11s and PatchCore, user behaviour analysis in Power BI.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Mohamed El-Damrawy · Data Science &amp; Machine Learning · Computer Vision</title>
+<meta name="description" content="Mohamed El-Damrawy, data science and machine learning student at Mansoura University, graduating 2028. Computer vision with YOLO11s and PatchCore, cross-factory PCB defect detection, and Power BI dashboards. Open to data science, machine learning and computer vision internships in Egypt and remote.">
+<meta name="author" content="Mohamed El-Damrawy">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="canonical" href="https://mohamedel-damrawy.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0A'/%3E%3Cpath d='M13 50V15l19 20 19-20v35' fill='none' stroke='%23D9FF3B' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Mohamed El-Damrawy">
+<meta property="og:title" content="Mohamed El-Damrawy · Data Science &amp; Machine Learning">
+<meta property="og:description" content="Computer vision and data science student at Mansoura University, graduating 2028. A PCB defect detector measured across two factories, and a Power BI study of app engagement. Open to internships.">
+<meta property="og:url" content="https://mohamedel-damrawy.github.io/">
+<meta property="og:image" content="https://mohamedel-damrawy.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohamed El-Damrawy, data science and machine learning, portfolio 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mohamed El-Damrawy · Data Science &amp; Machine Learning">
+<meta name="twitter:description" content="Computer vision and data science student at Mansoura University, graduating 2028. Open to internships.">
+<meta name="twitter:image" content="https://mohamedel-damrawy.github.io/og.png">
 <style>
+  /* fonts are self-hosted in /fonts so the page makes no third-party requests */
+  @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/anton.woff2') format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:300;font-display:swap;src:url('fonts/inter-tight.woff2') format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/inter-tight.woff2') format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/inter-tight.woff2') format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/inter-tight.woff2') format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/inter-tight.woff2') format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:300;font-display:swap;src:url('fonts/jetbrains-mono.woff2') format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/jetbrains-mono.woff2') format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/jetbrains-mono.woff2') format('woff2')}
   :root{
     --bg:#0A0A0A; --ink:#F4F3EE; --dim:#82827C; --dim-2:#5C5C57; --acid:#D9FF3B;
     --rule:rgba(244,243,238,.16); --rule-2:rgba(244,243,238,.09); --pad:44px;
@@ -175,6 +200,50 @@
   .p-vis .num{position:absolute;right:14px;top:12px;font-family:'JetBrains Mono',monospace;font-size:8.5px;
     letter-spacing:.2em;text-transform:uppercase;color:var(--acid)}
 
+  /* ---------- hero pitch + cta ---------- */
+  .pitch{max-width:660px;margin-top:34px;font-size:16px;line-height:1.62;color:#A9A8A2;font-weight:300}
+  .pitch b{color:var(--ink);font-weight:500}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .cta a{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--rule);
+    font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;transition:background .3s,color .3s,border-color .3s}
+  .cta a span{color:var(--dim);transition:color .3s}
+  .cta a:hover{border-color:var(--acid);color:var(--acid)}
+  .cta a:hover span{color:var(--acid)}
+  .cta a.primary{background:var(--acid);border-color:var(--acid);color:#0A0A0A}
+  .cta a.primary span{color:#0A0A0A}
+  .cta a.primary:hover{background:transparent;color:var(--acid)}
+  .cta a.primary:hover span{color:var(--acid)}
+
+  /* ---------- skills ---------- */
+  .skills-sec{padding:96px 0 26px}
+  .skill-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.2fr) minmax(0,1.04fr) minmax(0,1.04fr);border-top:1px solid var(--rule)}
+  .skill-card{position:relative;padding:26px 24px 28px 0;border-right:1px solid var(--rule-2)}
+  .skill-card::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--acid);
+    transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+  .skill-card:hover::after{transform:scaleX(1)}
+  .skill-card:last-child{border-right:0;padding-right:0}
+  .skill-card + .skill-card{padding-left:24px}
+  .sc-idx{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.24em;color:var(--acid)}
+  .sc-title{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:19px;
+    letter-spacing:.01em;margin:11px 0 16px;line-height:1.1;color:var(--ink)}
+  .sc-tags{display:flex;flex-wrap:wrap}
+  .sc-tags span{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+    padding:6px 9px;border:1px solid var(--rule);margin:0 0 -1px -1px;color:#A9A8A2;transition:color .3s,border-color .3s}
+  .skill-card:hover .sc-tags span{border-color:rgba(217,255,59,.26);color:#D8D7D0}
+  .skill-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:18px;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:17px 0;margin-top:30px}
+  .skill-foot .k{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  .skill-foot .v{font-size:12.5px;color:#CFCEC7;line-height:1.7;max-width:640px}
+  .skill-foot .v b{color:var(--ink);font-weight:500}
+
+  /* ---------- credentials ---------- */
+  .creds{margin-top:34px;border-top:1px solid var(--rule)}
+  .cred{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--rule-2)}
+  .cred .k{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+  .cred .v{font-size:13px;line-height:1.6;color:#D2D1CA}
+  .cred .v small{display:block;font-size:11.5px;color:#8E8E88;margin-top:2px}
+
   /* ---------- about ---------- */
   .about{padding:96px 0 56px}
   .about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:80px;padding-top:44px}
@@ -210,6 +279,8 @@
   .links a:hover{color:var(--acid)}
   .links a span{color:var(--dim-2)}
 
+  .contact-note{margin-top:26px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--dim)}
   footer{padding:34px 0 30px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;
     font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim-2)}
 
@@ -254,6 +325,14 @@
     .about-lead{font-size:15px}
     .fact{grid-template-columns:104px 1fr;gap:14px}
     .skill-row{grid-template-columns:112px 1fr;gap:14px}
+    .skills-sec{padding:64px 0 18px}
+    .skill-grid{grid-template-columns:1fr}
+    .skill-card{border-right:0;border-bottom:1px solid var(--rule-2);padding:22px 0}
+    .skill-card + .skill-card{padding-left:0}
+    .skill-card:last-child{border-bottom:0}
+    .pitch{font-size:14px;margin-top:26px}
+    .cta a{padding:12px 16px;font-size:9px;letter-spacing:.16em}
+    .cred{grid-template-columns:104px 1fr;gap:14px}
     .contact{padding:64px 0 60px}
     .contact h2{font-size:clamp(34px,10.5vw,48px)}
     .mail{font-size:17px;letter-spacing:0}
@@ -264,12 +343,17 @@
   @media (max-width: 1100px){
     .project{grid-template-columns:1fr;gap:34px}
     .about-grid{grid-template-columns:1fr;gap:44px}
+    .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .skill-card:nth-child(2){border-right:0;padding-right:0}
+    .skill-card:nth-child(3),.skill-card:nth-child(4){border-top:1px solid var(--rule-2)}
+    .skill-card:nth-child(3){padding-left:0}
     .sub{grid-template-columns:1fr;gap:26px}
     .stats{display:none}
     .links{flex-direction:column}
     .links a{border-right:0;border-bottom:1px solid var(--rule-2)}
   }
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}.mask > span{transform:none}</style></noscript>
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
@@ -282,7 +366,7 @@
   <div class="track" id="track">
     <span>Python</span><b>·</b><span>SQL</span><b>·</b><span>Pandas</span><b>·</b><span>NumPy</span><b>·</b><span>Scikit-learn</span><b>·</b><span>Power BI</span><b>·</b><span>Plotly</span><b>·</b><span>Seaborn</span><b>·</b><span>Jupyter</span><b>·</b><span>Git</span><b>·</b><span>YOLO11s</span><b>·</b><span>PatchCore</span><b>·</b>
   </div>
-  <nav class="topnav"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav class="topnav"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </div>
 
 <div class="page">
@@ -290,12 +374,13 @@
     <div class="top">
       <div class="kicker">
         <span class="tag">Portfolio / 2026</span>
-        <span class="live"><i></i> Available</span>
+        <span class="live"><i></i> Open to internships</span>
         <span class="coords">Egypt · 31.04°N 31.38°E</span>
       </div>
       <div class="stats">
-        <div><span class="k">2024 / now</span><span class="v">BSc CS, Mansoura</span></div>
+        <div><span class="k">2024 / 2028</span><span class="v">BSc CIS, Mansoura</span></div>
         <div><span class="k">Oct 2026</span><span class="v">ML intern, NTI</span></div>
+        <div><span class="k">Graduating</span><span class="v">2028</span></div>
         <div><span class="k">Projects</span><span class="v">Two, both built</span></div>
       </div>
     </div>
@@ -304,6 +389,12 @@
       <span class="row"><span class="w">Mohamed</span></span>
       <span class="row"><span class="w outline">El-Damrawy</span></span>
     </h1>
+
+    <p class="pitch">
+      Data science and machine learning student at <b>Mansoura University</b>, graduating 2028. I build
+      <b>computer-vision models</b> that survive a change of factory, and dashboards that answer the question
+      someone actually asked.
+    </p>
 
     <div class="sub">
       <div class="terminal">
@@ -319,6 +410,12 @@
         <div class="rule"></div>
         <div class="mini">Two projects below · scroll</div>
       </div>
+    </div>
+
+    <div class="cta">
+      <a class="primary" href="Mohamed-El-Damrawy-CV.pdf" download>Download CV <span>↓</span></a>
+      <a href="#work">See the work <span>↓</span></a>
+      <a href="#contact">Get in touch <span>↗</span></a>
     </div>
 
   </div>
@@ -394,12 +491,53 @@
     </div>
   </section>
 
+  <!-- ================= SKILLS ================= -->
+  <section class="skills-sec" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label"><b>02</b> / Skills</div>
+          <h2><span class="mask"><span>The toolkit</span></span></h2>
+        </div>
+        <p class="sec-note">Grouped the way the work is actually done. Everything listed has been used in a project or a course, not just read about.</p>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card reveal">
+          <div class="sc-idx">01</div>
+          <h3 class="sc-title">Languages</h3>
+          <div class="sc-tags"><span>Python</span><span>SQL</span></div>
+        </article>
+        <article class="skill-card reveal" style="--d:.06s">
+          <div class="sc-idx">02</div>
+          <h3 class="sc-title">Data &amp; ML</h3>
+          <div class="sc-tags"><span>Pandas</span><span>NumPy</span><span>Data cleaning</span><span>EDA</span><span>Feature engineering</span><span>Statistical analysis</span><span>Scikit-learn</span><span>Regression</span><span>Classification</span><span>Model evaluation</span></div>
+        </article>
+        <article class="skill-card reveal" style="--d:.12s">
+          <div class="sc-idx">03</div>
+          <h3 class="sc-title">BI &amp; tools</h3>
+          <div class="sc-tags"><span>Power BI</span><span>Excel</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span><span>Dashboard development</span><span>Jupyter</span><span>Git</span><span>GitHub</span></div>
+        </article>
+        <article class="skill-card reveal" style="--d:.18s">
+          <div class="sc-idx">04</div>
+          <h3 class="sc-title">CV &amp; deep learning</h3>
+          <div class="sc-tags"><span>PyTorch</span><span>Ultralytics</span><span>YOLO11s</span><span>PatchCore</span><span>OpenCV</span><span>Anomaly detection</span><span>Tiled inference</span><span>FastAPI</span></div>
+        </article>
+      </div>
+
+      <div class="skill-foot reveal">
+        <div class="k">Currently learning</div>
+        <div class="v"><b>Unsupervised learning</b> (clustering) and <b>deep learning fundamentals</b>, alongside the NTI computer-vision training.</div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= ABOUT ================= -->
   <section class="about" id="about">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="sec-label"><b>02</b> / About</div>
+          <div class="sec-label"><b>03</b> / About</div>
           <h2><span class="mask"><span>The person</span></span></h2>
         </div>
         <p class="sec-note">Third-year computer and information science student. Most of the work starts with a messy table.</p>
@@ -421,21 +559,18 @@
         </div>
 
         <div class="facts reveal">
-          <div class="fact"><div class="k">Education</div><div class="v">BSc Computer &amp; Information Science<small>Mansoura University · 10/2024 to present</small></div></div>
+          <div class="fact"><div class="k">Education</div><div class="v">BSc Computer &amp; Information Science<small>Mansoura University · 10/2024 to 2028 expected · third year</small></div></div>
           <div class="fact"><div class="k">Experience</div><div class="v">Machine Learning Intern<small>National Telecommunication Institute (NTI) · Oct 2026 to present · on-site</small></div></div>
           <div class="fact"><div class="k">Learning</div><div class="v">Unsupervised learning, clustering<small>Deep learning fundamentals</small></div></div>
           <div class="fact"><div class="k">Languages</div><div class="v">Arabic, native<small>English, professional working proficiency</small></div></div>
-          <div class="fact"><div class="k">Based in</div><div class="v">Egypt<small>Open to internships and junior roles</small></div></div>
+          <div class="fact"><div class="k">Based in</div><div class="v">Egypt<small>Open to internships and junior roles, on-site or remote</small></div></div>
         </div>
       </div>
 
-      <div class="skills reveal">
-        <h4>Stack</h4>
-        <div class="skill-row"><div class="k">Programming</div><div class="v">Python · SQL</div></div>
-        <div class="skill-row"><div class="k">Data science</div><div class="v">Pandas · NumPy · Data cleaning · EDA · Feature engineering · Statistical analysis</div></div>
-        <div class="skill-row"><div class="k">Machine learning</div><div class="v">Scikit-learn · Regression · Classification · Model evaluation · YOLO11s · PatchCore</div></div>
-        <div class="skill-row"><div class="k">Visualisation / BI</div><div class="v">Power BI · Matplotlib · Seaborn · Plotly · Excel · Dashboard development</div></div>
-        <div class="skill-row"><div class="k">Tools</div><div class="v">Jupyter Notebook · Git · GitHub</div></div>
+      <div class="creds reveal">
+        <div class="cred"><div class="k">Certificates</div><div class="v">Huawei ICT · AI training certificate<small>HackerRank · Python (Basic) certificate</small></div></div>
+        <div class="cred"><div class="k">Training</div><div class="v">National Telecommunication Institute · computer vision<small>Team of six, PCB defect detection · Dec 2026</small></div></div>
+        <div class="cred"><div class="k">Writing</div><div class="v">Technical documentation in English<small>Project reports, dataset notes, this site</small></div></div>
       </div>
     </div>
   </section>
@@ -443,7 +578,7 @@
   <!-- ================= CONTACT ================= -->
   <section class="contact" id="contact">
     <div class="wrap">
-      <div class="sec-label" style="margin-bottom:26px"><b>03</b> / Contact</div>
+      <div class="sec-label" style="margin-bottom:26px"><b>04</b> / Contact</div>
       <h2>
         <span class="mask"><span>Have a dataset</span></span>
         <span class="mask" style="--d:.08s"><span>that needs a look?</span></span>
@@ -454,7 +589,9 @@
         <a href="https://linkedin.com/in/mohamed-eldamrawy" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
         <a href="https://github.com/MohamedEl-Damrawy" target="_blank" rel="noopener">GitHub <span>↗</span></a>
         <a href="mailto:mohamedeldmrawy780@gmail.com">Email <span>↗</span></a>
+        <a href="Mohamed-El-Damrawy-CV.pdf" download>CV, PDF <span>↓</span></a>
       </div>
+      <p class="contact-note">Egypt · open to data science, machine learning and computer vision internships, on-site or remote.</p>
     </div>
   </section>
 
