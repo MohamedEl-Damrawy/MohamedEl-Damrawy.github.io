@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed El-Damrawy — Data Science & Machine Learning</title>
+<meta name="description" content="Mohamed El-Damrawy, data science and machine learning student at Mansoura University. PCB defect detection with YOLO11s and PatchCore, user behaviour analysis in Power BI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0A; --ink:#F4F3EE; --dim:#82827C; --dim-2:#5C5C57; --acid:#D9FF3B;
+    --rule:rgba(244,243,238,.16); --rule-2:rgba(244,243,238,.09); --pad:44px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html.poster{scroll-behavior:auto}
+  /* full-page capture mode */
+  html.full .hero{min-height:auto;padding-top:76px;padding-bottom:76px}
+  html.full .ticker{position:absolute}
+  html.full .rail{position:absolute;bottom:0}
+  html.full #field,html.full .grid,html.full .scan{position:absolute;height:100%}
+  html.full .bar{display:none}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter Tight',sans-serif;overflow-x:hidden;position:relative}
+  ::selection{background:var(--acid);color:#0A0A0A}
+
+  #field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .grid{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background-image:linear-gradient(to right,rgba(244,243,238,.045) 1px,transparent 1px),
+                     linear-gradient(to bottom,rgba(244,243,238,.045) 1px,transparent 1px);
+    background-size:80px 80px}
+  .scan{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.30;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.4) 2px 4px);
+    mix-blend-mode:multiply}
+
+  /* ---------- chrome ---------- */
+  .bar{position:fixed;top:0;left:0;height:2px;background:var(--acid);width:0;z-index:60}
+  .ticker{position:fixed;top:0;left:0;right:0;height:38px;z-index:50;border-bottom:1px solid var(--rule);
+    overflow:hidden;display:flex;align-items:center;background:rgba(10,10,10,.82);backdrop-filter:blur(6px)}
+  .track{flex:1 1 auto;min-width:0;display:flex;white-space:nowrap;will-change:transform;animation:slide 46s linear infinite;
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  .track span{padding:0 16px}
+  .track b{color:var(--acid);font-weight:400}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .topnav{position:relative;z-index:3;flex:0 0 auto;display:flex;align-items:center;gap:22px;height:100%;padding:0 22px;
+    border-left:1px solid var(--rule);background:#0A0A0A}
+  .topnav a{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--dim);text-decoration:none;transition:color .25s}
+  .topnav a:hover,.topnav a:focus-visible{color:var(--acid)}
+
+  .rail{position:fixed;right:0;top:38px;bottom:0;width:38px;z-index:40;background:var(--acid);
+    display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .rail span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'JetBrains Mono',monospace;
+    font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:#0A0A0A;font-weight:500}
+
+  .page{position:relative;z-index:3;padding-top:38px}
+  .wrap{padding:0 calc(var(--pad) + 40px) 0 var(--pad)}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:calc(100vh - 38px);display:flex;flex-direction:column;justify-content:center;position:relative}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+  .kicker{display:flex;align-items:center;gap:14px;margin-bottom:22px;
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+  .kicker .tag{border:1px solid var(--rule);padding:5px 9px;color:var(--ink)}
+  .kicker .live{display:flex;align-items:center;gap:7px;color:var(--acid)}
+  .kicker .live i{width:6px;height:6px;background:var(--acid);border-radius:50%;animation:blink 1.6s steps(1) infinite}
+  @keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
+
+  .stats{display:flex;flex-direction:column;min-width:250px;margin-top:4px}
+  .stats div{display:flex;justify-content:space-between;gap:18px;padding:7px 0;border-bottom:1px solid var(--rule);
+    font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase}
+  .stats div:first-child{border-top:1px solid var(--rule)}
+  .stats .k{color:var(--dim)}
+  .stats .v{color:var(--ink);text-align:right}
+
+  h1{font-family:'Anton',Impact,sans-serif;font-weight:400;line-height:.92;letter-spacing:-.012em;
+    text-transform:uppercase;margin-left:-5px;margin-top:30px}
+  h1 .row{display:block;overflow:hidden;padding:.1em .06em .12em 0;margin-top:-.1em}
+  h1 .w{display:inline-block;font-size:clamp(64px,10.2vw,132px);transform:translateY(105%);animation:up 1s cubic-bezier(.16,1,.3,1) both}
+  h1 .row:nth-child(1) .w{animation-delay:.05s}
+  h1 .row:nth-child(2) .w{animation-delay:.14s}
+  h1 .outline{color:transparent;-webkit-text-stroke:1.4px var(--acid)}
+  @keyframes up{to{transform:translateY(0)}}
+
+  .sub{margin-top:40px;display:grid;grid-template-columns:1fr 330px;gap:48px;align-items:start;
+    padding-top:24px;border-top:1px solid var(--rule)}
+  .terminal{font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:2;color:#B9B8B2}
+  .terminal .cmd{color:var(--dim)}
+  .terminal .cmd::before{content:"> ";color:var(--acid)}
+  .terminal .val{color:var(--ink)}
+  .terminal .cursor{display:inline-block;width:7px;height:12px;background:var(--acid);vertical-align:-1px;animation:blink 1.1s steps(1) infinite}
+  .terminal div{opacity:0;animation:fin .01s linear both}
+  .terminal div:nth-child(1){animation-delay:.30s}
+  .terminal div:nth-child(2){animation-delay:.42s}
+  .terminal div:nth-child(3){animation-delay:.54s}
+  .terminal div:nth-child(4){animation-delay:.66s}
+  .terminal div:nth-child(5){animation-delay:.78s}
+  .blurb{font-size:13.5px;line-height:1.62;color:#A9A8A2;opacity:0;animation:fin .01s linear .6s both}
+  .blurb b{color:var(--ink);font-weight:600}
+  .blurb .rule{height:1px;background:var(--rule);margin:14px 0 12px}
+  .blurb .mini{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  @keyframes fin{to{opacity:1}}
+
+  .scrollcue{position:absolute;left:var(--pad);bottom:26px;display:flex;align-items:center;gap:12px;
+    font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+  .scrollcue i{display:block;width:1px;height:34px;background:var(--rule);position:relative;overflow:hidden}
+  .scrollcue i::after{content:"";position:absolute;inset:0;background:var(--acid);transform:translateY(-100%);animation:drop 2.6s cubic-bezier(.6,0,.4,1) infinite}
+  @keyframes drop{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;
+    padding-bottom:26px;border-bottom:1px solid var(--rule);margin-bottom:0}
+  .sec-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+  .sec-label b{color:var(--acid);font-weight:400}
+  h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em;line-height:.95;
+    font-size:clamp(44px,6.2vw,86px);margin-top:14px}
+  h2 .outline{color:transparent;-webkit-text-stroke:1.2px rgba(244,243,238,.42)}
+  .sec-note{max-width:330px;font-size:13px;line-height:1.6;color:#8E8E88;padding-bottom:8px}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+  .mask{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+  .mask > span{display:block;transform:translateY(105%);transition:transform 1s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+  .in .mask > span, .mask.in > span{transform:translateY(0)}
+
+  /* ---------- work ---------- */
+  .work{padding:110px 0 24px}
+  .project{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:64px;padding:56px 0 60px;border-bottom:1px solid var(--rule-2)}
+  .project:last-child{border-bottom:0}
+  .p-top{display:flex;align-items:baseline;gap:18px;margin-bottom:10px}
+  .p-idx{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--acid)}
+  .p-meta{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:44px;line-height:1;letter-spacing:-.005em;margin-bottom:8px}
+  h3 .outline{color:transparent;-webkit-text-stroke:1px rgba(244,243,238,.5)}
+  .p-body{font-size:13.5px;line-height:1.68;color:#A9A8A2;max-width:520px;margin:14px 0 18px}
+  .p-body b{color:var(--ink);font-weight:500}
+  .p-list{list-style:none;max-width:520px;margin-bottom:20px}
+  .p-list li{position:relative;padding-left:18px;font-size:12.5px;line-height:1.9;color:#8E8E88}
+  .p-list li::before{content:"";position:absolute;left:0;top:.85em;width:8px;height:1px;background:var(--dim-2)}
+  .p-list li b{color:#CFCEC7;font-weight:500}
+  .tags{display:flex;flex-wrap:wrap;gap:0;margin-bottom:22px}
+  .tags span{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+    padding:6px 11px;border:1px solid var(--rule);margin:0 0 -1px -1px;color:#A9A8A2}
+  .tags span:first-child{color:var(--ink);border-color:rgba(217,255,59,.45)}
+  .p-link{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:10px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:6px;
+    border-bottom:1px solid var(--rule);transition:border-color .35s,color .35s}
+  .p-link:hover{color:var(--acid);border-color:var(--acid)}
+  .p-stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:520px;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:2px 0 0}
+  .p-stats > div{padding:12px 14px 13px 0;border-right:1px solid var(--rule-2)}
+  .p-stats > div:not(:first-child){padding-left:14px}
+  .p-stats > div:last-child{border-right:0;padding-right:0}
+  .p-stats .n{display:block;font-family:'JetBrains Mono',monospace;font-size:23px;line-height:1;
+    letter-spacing:-.03em;color:var(--ink)}
+  .p-stats .n.drop{color:var(--acid)}
+  .p-stats .l{display:block;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:8px;
+    letter-spacing:.15em;text-transform:uppercase;color:var(--dim);line-height:1.5}
+  .p-stats-note{max-width:520px;margin:10px 0 20px;font-family:'JetBrains Mono',monospace;font-size:9px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2);line-height:1.7}
+  .p-stats-note b{color:#9A9A94;font-weight:400}
+
+  .p-link i{font-style:normal;transition:transform .35s}
+  .p-link:hover i{transform:translate(2px,-2px)}
+
+  .p-vis{position:relative;border:1px solid var(--rule);background:rgba(255,255,255,.012);align-self:start}
+  .p-vis canvas{display:block;width:100%;height:300px}
+  .p-vis .cap{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);
+    padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--dim-2)}
+  .p-vis .cap b{color:#9A9A94;font-weight:400}
+  .p-vis .num{position:absolute;right:14px;top:12px;font-family:'JetBrains Mono',monospace;font-size:8.5px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--acid)}
+
+  /* ---------- about ---------- */
+  .about{padding:96px 0 56px}
+  .about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:80px;padding-top:44px}
+  .about-lead{font-size:17px;line-height:1.62;color:#C6C5BE;font-weight:300;max-width:560px}
+  .about-lead b{color:var(--ink);font-weight:500}
+  .about-lead + .about-lead{margin-top:18px;font-size:14px;color:#8E8E88}
+  .facts{border-top:1px solid var(--rule)}
+  .fact{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--rule-2)}
+  .fact .k{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+  .fact .v{font-size:13px;line-height:1.6;color:#D2D1CA}
+  .fact .v small{display:block;font-size:11.5px;color:#8E8E88;margin-top:2px}
+
+  .skills{margin-top:56px;border-top:1px solid var(--rule);padding-top:26px}
+  .skills h4{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--dim);font-weight:400;margin-bottom:18px}
+  .skill-row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:11px 0;border-bottom:1px solid var(--rule-2)}
+  .skill-row .k{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acid)}
+  .skill-row .v{font-size:13px;color:#CFCEC7;line-height:1.6}
+
+  /* ---------- contact ---------- */
+  .contact{padding:100px 0 90px;border-top:1px solid var(--rule);margin-top:30px}
+  .contact h2{font-size:clamp(52px,8.4vw,118px);line-height:.92;margin-bottom:34px}
+  .mail{display:inline-block;font-family:'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;
+    font-size:clamp(22px,3.6vw,44px);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--acid);
+    padding-bottom:8px;transition:color .3s}
+  .mail:hover{color:var(--acid)}
+  .links{display:flex;gap:0;margin-top:46px;border-top:1px solid var(--rule)}
+  .links a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;border-right:1px solid var(--rule-2);padding-right:22px;transition:color .3s}
+  .links a + a{padding-left:22px}
+  .links a:last-child{border-right:0}
+  .links a:hover{color:var(--acid)}
+  .links a span{color:var(--dim-2)}
+
+  footer{padding:34px 0 30px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim-2)}
+
+  /* poster mode: final frame, for stills */
+  html.poster *{animation-duration:.001s !important;animation-delay:0s !important;animation-fill-mode:both !important;
+    transition-duration:.001s !important;transition-delay:0s !important}
+  html.poster .reveal{opacity:1;transform:none}
+  html.poster .mask > span{transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important;transition-duration:.001s !important}
+    .reveal{opacity:1;transform:none}
+    .mask > span{transform:none}
+  }
+
+  @media (max-width: 700px){
+    :root{--pad:22px}
+    .rail{display:none}
+    .wrap{padding:0 22px}
+    .ticker .track{font-size:9px}
+    .topnav{padding:0 14px;gap:13px}
+    .topnav a{font-size:8.5px;letter-spacing:.12em}
+    .kicker{gap:9px;font-size:8.5px;letter-spacing:.16em;flex-wrap:wrap}
+    .kicker .coords{display:none}
+    h1{margin-top:20px}
+    h1 .w{font-size:clamp(48px,15vw,72px)}
+    .sub{margin-top:26px;padding-top:18px}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:12px}
+    .sec-note{max-width:none;padding-bottom:0}
+    h2{font-size:clamp(38px,11vw,56px)}
+    .work{padding:70px 0 20px}
+    .project{padding:34px 0 38px;gap:24px}
+    h3{font-size:34px}
+    .p-stats{grid-template-columns:1fr 1fr 1fr;max-width:none}
+    .p-stats > div{padding:10px 10px 11px 0}
+    .p-stats > div:not(:first-child){padding-left:10px}
+    .p-stats .n{font-size:17px}
+    .p-stats .l{font-size:7px;letter-spacing:.1em}
+    .p-stats-note{font-size:8px;letter-spacing:.06em}
+    .about{padding:64px 0 40px}
+    .about-grid{gap:32px}
+    .about-lead{font-size:15px}
+    .fact{grid-template-columns:104px 1fr;gap:14px}
+    .skill-row{grid-template-columns:112px 1fr;gap:14px}
+    .contact{padding:64px 0 60px}
+    .contact h2{font-size:clamp(34px,10.5vw,48px)}
+    .mail{font-size:17px;letter-spacing:0}
+    .links a{font-size:9px;padding:16px 0}
+    footer{flex-direction:column;align-items:flex-start;gap:8px}
+  }
+
+  @media (max-width: 1100px){
+    .project{grid-template-columns:1fr;gap:34px}
+    .about-grid{grid-template-columns:1fr;gap:44px}
+    .sub{grid-template-columns:1fr;gap:26px}
+    .stats{display:none}
+    .links{flex-direction:column}
+    .links a{border-right:0;border-bottom:1px solid var(--rule-2)}
+  }
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="grid" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<div class="rail" aria-hidden="true"><span>Open to internships · 2026</span></div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track" id="track">
+    <span>Python</span><b>·</b><span>SQL</span><b>·</b><span>Pandas</span><b>·</b><span>NumPy</span><b>·</b><span>Scikit-learn</span><b>·</b><span>Power BI</span><b>·</b><span>Plotly</span><b>·</b><span>Seaborn</span><b>·</b><span>Jupyter</span><b>·</b><span>Git</span><b>·</b><span>YOLO11s</span><b>·</b><span>PatchCore</span><b>·</b>
+  </div>
+  <nav class="topnav"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div>
+
+<div class="page">
+  <div class="wrap hero">
+    <div class="top">
+      <div class="kicker">
+        <span class="tag">Portfolio / 2026</span>
+        <span class="live"><i></i> Available</span>
+        <span class="coords">Egypt · 31.04°N 31.38°E</span>
+      </div>
+      <div class="stats">
+        <div><span class="k">2024 / now</span><span class="v">BSc CS, Mansoura</span></div>
+        <div><span class="k">Oct 2026</span><span class="v">ML intern, NTI</span></div>
+        <div><span class="k">Projects</span><span class="v">Two, both built</span></div>
+      </div>
+    </div>
+
+    <h1>
+      <span class="row"><span class="w">Mohamed</span></span>
+      <span class="row"><span class="w outline">El-Damrawy</span></span>
+    </h1>
+
+    <div class="sub">
+      <div class="terminal">
+        <div><span class="cmd">whoami</span></div>
+        <div><span class="val">data science &amp; machine learning student</span></div>
+        <div><span class="cmd">currently</span></div>
+        <div><span class="val">ml intern @ nti / mansoura university</span></div>
+        <div><span class="cmd">stack</span> <span class="val">python / sql / power bi</span> <span class="cursor"></span></div>
+      </div>
+      <div class="blurb">
+        Raw tables in, something you can <b>see</b> out: cleaned data, a model that holds up,
+        a dashboard that answers the question someone actually asked.
+        <div class="rule"></div>
+        <div class="mini">Two projects below · scroll</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= WORK ================= -->
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label"><b>01</b> / Selected work</div>
+          <h2><span class="mask"><span>Two builds</span></span></h2>
+        </div>
+        <p class="sec-note">One is a six-person computer-vision system for a factory line. One is a solo behaviour study of a fitness app's users.</p>
+      </div>
+
+      <article class="project reveal">
+        <div>
+          <div class="p-top"><span class="p-idx">01</span><span class="p-meta">NTI Creativa team project · Dec 2026 · team of six</span></div>
+          <h3>PCBX<span class="outline">factory</span></h3>
+          <p class="p-body">
+            Does a PCB defect detector survive a change of factory? Train it on one production line, test it
+            on the next, and measure how little new data brings it back. <b>YOLO11s</b> for the defect classes,
+            <b>PatchCore</b> for boards with no labels at all, built with the six-person team <b>Immortals</b>
+            at NTI Creativa.
+          </p>
+          <div class="p-stats">
+            <div><span class="n">0.853</span><span class="l">mAP@0.5<br>in-domain</span></div>
+            <div><span class="n drop">0.335</span><span class="l">zero-shot<br>next factory</span></div>
+            <div><span class="n">0.772</span><span class="l">fine-tuned<br>on that line</span></div>
+          </div>
+          <div class="p-stats-note"><b>+0.19</b> mAP at 5% of the new line's data, about 190 images · 9 runs · 4 datasets</div>
+          <ul class="p-list">
+            <li>Trained on DsPCBSD+, scored untouched on PCB-IND. The in-domain 0.853 is a validation split, and stated as optimistic.</li>
+            <li>Fine-tuning on the target line recovers most of the drop; a COCO control at 0.764 shows it is not just the extra epochs.</li>
+            <li>Small-data curve: +0.19 at 5% of the new data, +0.09 at 10%, +0.04 at 25%, +0.01 at full data.</li>
+            <li>PatchCore on VisA PCB1-4 for the label-free half: one bank of 200 good boards per product, image AUROC 0.931 to 0.992.</li>
+            <li>Tiled inference at 640 px with 512 stride and class-aware NMS, then a generated PDF report per run.</li>
+          </ul>
+          <div class="tags"><span>Python</span><span>PyTorch</span><span>Ultralytics</span><span>PatchCore</span><span>FastAPI</span><span>OpenCV</span></div>
+          <a class="p-link" href="https://github.com/MohamedEl-Damrawy/pcbxfactory-defect-anomaly-detection" target="_blank" rel="noopener">Repository <i>↗</i></a>
+        </div>
+        <div class="p-vis">
+          <span class="num">Fig. 01</span>
+          <canvas id="viz-pcb" aria-label="Diagram of a circuit board with defect boxes"></canvas>
+          <div class="cap"><span>Detection + anomaly pass</span><b>Diagram</b></div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div>
+          <div class="p-top"><span class="p-idx">02</span><span class="p-meta">Personal project · 03.2026 to 04.2026 · solo</span></div>
+          <h3>Fitness app <span class="outline">behaviour</span></h3>
+          <p class="p-body">
+            Where engagement rises, where it drops off, and which workout modules bring people back.
+            <b>Pandas</b> for the cleaning and feature work, Python for the exploration, and a
+            <b>Power BI</b> dashboard at the end so the findings could be read by someone who never
+            opens a notebook.
+          </p>
+          <ul class="p-list">
+            <li>Cleaned raw app data and engineered features, including invalid-record handling.</li>
+            <li>EDA across workout modules, goals and user activity to find behavioural patterns.</li>
+            <li>Matplotlib, Seaborn and Plotly for the analysis; Power BI for the KPI dashboard.</li>
+            <li>Focused on retention-related behaviour and the factors behind drop-off.</li>
+          </ul>
+          <div class="tags"><span>Python</span><span>Pandas</span><span>Power BI</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span></div>
+        </div>
+        <div class="p-vis">
+          <span class="num">Fig. 02</span>
+          <canvas id="viz-fit" aria-label="Bar chart of engagement across sessions"></canvas>
+          <div class="cap"><span>Engagement vs drop-off</span><b>Diagram</b></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label"><b>02</b> / About</div>
+          <h2><span class="mask"><span>The person</span></span></h2>
+        </div>
+        <p class="sec-note">Third-year computer and information science student. Most of the work starts with a messy table.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="about-lead">
+            I study computer and information science at <b>Mansoura University</b>, and I work on the part
+            of a dataset that does not want to cooperate: missing rows, wrong types, a column that means
+            something else once you plot it. Then I build the chart or the dashboard that makes the answer
+            obvious to someone who will never see the code.
+          </p>
+          <p class="about-lead">
+            Right now I am an ML intern at the National Telecommunication Institute, working on computer
+            vision, and going deeper into deep learning fundamentals and unsupervised methods. I am looking
+            for an internship where the data is the hard part.
+          </p>
+        </div>
+
+        <div class="facts reveal">
+          <div class="fact"><div class="k">Education</div><div class="v">BSc Computer &amp; Information Science<small>Mansoura University · 10/2024 to present</small></div></div>
+          <div class="fact"><div class="k">Experience</div><div class="v">Machine Learning Intern<small>National Telecommunication Institute (NTI) · Oct 2026 to present · on-site</small></div></div>
+          <div class="fact"><div class="k">Learning</div><div class="v">Unsupervised learning, clustering<small>Deep learning fundamentals</small></div></div>
+          <div class="fact"><div class="k">Languages</div><div class="v">Arabic, native<small>English, professional working proficiency</small></div></div>
+          <div class="fact"><div class="k">Based in</div><div class="v">Egypt<small>Open to internships and junior roles</small></div></div>
+        </div>
+      </div>
+
+      <div class="skills reveal">
+        <h4>Stack</h4>
+        <div class="skill-row"><div class="k">Programming</div><div class="v">Python · SQL</div></div>
+        <div class="skill-row"><div class="k">Data science</div><div class="v">Pandas · NumPy · Data cleaning · EDA · Feature engineering · Statistical analysis</div></div>
+        <div class="skill-row"><div class="k">Machine learning</div><div class="v">Scikit-learn · Regression · Classification · Model evaluation · YOLO11s · PatchCore</div></div>
+        <div class="skill-row"><div class="k">Visualisation / BI</div><div class="v">Power BI · Matplotlib · Seaborn · Plotly · Excel · Dashboard development</div></div>
+        <div class="skill-row"><div class="k">Tools</div><div class="v">Jupyter Notebook · Git · GitHub</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="sec-label" style="margin-bottom:26px"><b>03</b> / Contact</div>
+      <h2>
+        <span class="mask"><span>Have a dataset</span></span>
+        <span class="mask" style="--d:.08s"><span>that needs a look?</span></span>
+      </h2>
+      <a class="mail" href="mailto:mohamedeldmrawy780@gmail.com">mohamedeldmrawy780@gmail.com</a>
+
+      <div class="links">
+        <a href="https://linkedin.com/in/mohamed-eldamrawy" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+        <a href="https://github.com/MohamedEl-Damrawy" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+        <a href="mailto:mohamedeldmrawy780@gmail.com">Email <span>↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer>
+      <span>Mohamed El-Damrawy · 2026</span>
+      <span>Built by hand · no template</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  const params = new URLSearchParams(location.search);
+  const poster = params.has('poster');
+  if (poster) document.documentElement.classList.add('poster');
+  if (params.has('full')) document.documentElement.classList.add('full');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || poster;
+
+  /* ticker */
+  const track = document.getElementById('track');
+  track.innerHTML = track.innerHTML + track.innerHTML;
+  if (reduce) track.style.animation = 'none';
+
+  /* drifting field */
+  const cv = document.getElementById('field');
+  const ctx = cv.getContext('2d');
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  let W, H, pts = [];
+  const mouse = {x:-999, y:-999};
+
+  function build(){
+    W = innerWidth; H = innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr;
+    cv.style.width = W+'px'; cv.style.height = H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n = Math.round((W*H)/16000);
+    pts = Array.from({length:n}, () => ({
+      x: Math.random()*W, y: Math.random()*H,
+      vx:(Math.random()-.5)*0.15, vy:(Math.random()-.5)*0.15,
+      r: Math.random()*1.4+0.5, a: Math.random()*0.4+0.09, acid: Math.random() > 0.9
+    }));
+  }
+  function field(){
+    ctx.clearRect(0,0,W,H);
+    for (const p of pts){
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -20) p.x = W+20; if (p.x > W+20) p.x = -20;
+      if (p.y < -20) p.y = H+20; if (p.y > H+20) p.y = -20;
+      const dx = p.x-mouse.x, dy = p.y-mouse.y, d2 = dx*dx+dy*dy;
+      if (d2 < 16000 && d2 > 1){
+        const f = (16000-d2)/16000*0.9, d = Math.sqrt(d2);
+        p.x += (dx/d)*f; p.y += (dy/d)*f;
+      }
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = p.acid ? 'rgba(217,255,59,'+p.a+')' : 'rgba(244,243,238,'+(p.a*0.7)+')';
+      ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(field);
+  }
+  addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  addEventListener('resize', () => { build(); sizeViz(); drawPCB(); drawFit(); });
+  build(); field();
+
+  /* reveals */
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal, .sec-head').forEach(el => io.observe(el));
+
+  /* scroll progress */
+  const bar = document.getElementById('bar');
+  function progress(){
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? (scrollY/h)*100 : 0) + '%';
+  }
+  addEventListener('scroll', progress, {passive:true}); progress();
+
+  /* ---------- project diagrams ---------- */
+  const pcb = document.getElementById('viz-pcb');
+  const fit = document.getElementById('viz-fit');
+  const pc = pcb.getContext('2d');
+  const fc = fit.getContext('2d');
+  let PW, PH;
+
+  function sizeViz(){
+    PW = pcb.clientWidth; PH = pcb.clientHeight;
+    [ [pcb,pc], [fit,fc] ].forEach(([c,x]) => {
+      c.width = c.clientWidth*dpr; c.height = c.clientHeight*dpr;
+      x.setTransform(dpr,0,0,dpr,0,0);
+    });
+  }
+
+  const t0 = performance.now();
+
+  function drawPCB(){
+    const w = PW, h = PH;
+    pc.clearRect(0,0,w,h);
+
+    /* board outline */
+    pc.strokeStyle = 'rgba(244,243,238,.22)';
+    pc.lineWidth = 1;
+    pc.strokeRect(24, 22, w-48, h-44);
+
+    /* traces */
+    const traces = [
+      [[46,58],[150,58],[150,120],[250,120]],
+      [[46,92],[120,92],[120,168],[210,168],[210,210]],
+      [[46,140],[92,140],[92,250],[300,250]],
+      [[w-46,60],[w-120,60],[w-120,110],[w-210,110]],
+      [[w-46,150],[w-150,150],[w-150,196],[w-250,196]],
+      [[w-46,246],[w-190,246],[w-190,214],[w-300,214]]
+    ];
+    pc.strokeStyle = 'rgba(244,243,238,.16)';
+    traces.forEach(t => {
+      pc.beginPath();
+      t.forEach((p,i) => i ? pc.lineTo(p[0],p[1]) : pc.moveTo(p[0],p[1]));
+      pc.stroke();
+    });
+
+    /* pads */
+    pc.fillStyle = 'rgba(244,243,238,.30)';
+    [[150,58],[150,120],[120,168],[92,250],[w-120,60],[w-150,150],[w-190,246]].forEach(p => {
+      pc.fillRect(p[0]-2.5, p[1]-2.5, 5, 5);
+    });
+
+    /* chips */
+    pc.strokeStyle = 'rgba(244,243,238,.28)';
+    pc.strokeRect(w*0.40, h*0.30, 74, 54);
+    pc.strokeRect(w*0.40, h*0.60, 44, 30);
+    pc.fillStyle = 'rgba(244,243,238,.10)';
+    pc.fillRect(w*0.40, h*0.30, 74, 54);
+
+    /* defect boxes */
+    const boxes = [
+      {x:w*0.16, y:h*0.28, w:44, h:32, label:'DEFECT 0.94', lx:6, ly:-8},
+      {x:w*0.62, y:h*0.52, w:34, h:34, label:'DEFECT 0.87', lx:6, ly:-8},
+      {x:w*0.72, y:h*0.20, w:26, h:26, label:'ANOMALY 0.71', lx:-96, ly:-8}
+    ];
+    pc.font = '8px "JetBrains Mono", monospace';
+    boxes.forEach((b, i) => {
+      const pulse = reduce ? 1 : 0.65 + 0.35*Math.sin((performance.now()-t0)/700 + i*1.4);
+      pc.strokeStyle = 'rgba(217,255,59,'+(0.45 + 0.45*pulse)+')';
+      pc.lineWidth = 1;
+      pc.strokeRect(b.x, b.y, b.w, b.h);
+      /* corner ticks */
+      pc.fillStyle = 'rgba(217,255,59,.9)';
+      [[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b.y+b.h]].forEach(([cx,cy]) => {
+        pc.fillRect(cx-1.5, cy-1.5, 3, 3);
+      });
+      pc.fillStyle = 'rgba(217,255,59,'+(0.55+0.35*pulse)+')';
+      pc.fillText(b.label, b.x + b.lx, b.y + b.ly);
+    });
+
+    /* scanning line */
+    const scanY = 24 + ((performance.now()-t0)/14 % (h-48));
+    const g = pc.createLinearGradient(0, scanY-24, 0, scanY);
+    g.addColorStop(0,'rgba(217,255,59,0)');
+    g.addColorStop(1,'rgba(217,255,59,.10)');
+    pc.fillStyle = g;
+    pc.fillRect(24, scanY-24, w-48, 24);
+    pc.fillStyle = 'rgba(217,255,59,.45)';
+    pc.fillRect(24, scanY, w-48, 1);
+
+    if (!reduce) requestAnimationFrame(drawPCB);
+  }
+
+  function drawFit(){
+    const w = PW, h = PH;
+    fc.clearRect(0,0,w,h);
+    const L = 38, R = 18, T = 30, B = 52;
+    const x0 = L, y0 = T, x1 = w-R, y1 = h-B;
+
+    /* grid */
+    fc.strokeStyle = 'rgba(244,243,238,.10)';
+    for (let i=0;i<=4;i++){
+      const gy = y0 + (i/4)*(y1-y0);
+      fc.beginPath(); fc.moveTo(x0,gy); fc.lineTo(x1,gy); fc.stroke();
+    }
+    /* axes */
+    fc.strokeStyle = 'rgba(244,243,238,.30)';
+    fc.beginPath(); fc.moveTo(x0,y0); fc.lineTo(x0,y1); fc.lineTo(x1,y1); fc.stroke();
+
+    const bars = [0.34,0.46,0.41,0.58,0.66,0.61,0.74,0.70,0.83,0.78,0.88,0.81];
+    const drop = [0.62,0.58,0.63,0.55,0.50,0.56,0.46,0.50,0.40,0.44,0.36,0.39];
+    const gap = (x1-x0)/bars.length;
+    const bw = gap*0.52;
+
+    const prog = reduce ? 1 : Math.min(1,(performance.now()-t0)/1600);
+    const e = 1-Math.pow(1-prog,3);
+
+    bars.forEach((v,i) => {
+      const bx = x0 + gap*i + (gap-bw)/2;
+      const bh = (y1-y0)*v*e;
+      fc.fillStyle = i === bars.length-1 ? 'rgba(217,255,59,.85)' : 'rgba(244,243,238,.30)';
+      fc.fillRect(bx, y1-bh, bw, bh);
+    });
+
+    /* drop-off line */
+    fc.beginPath();
+    drop.forEach((v,i) => {
+      const px = x0 + gap*i + gap/2;
+      const py = y1 - (y1-y0)*v*e;
+      i ? fc.lineTo(px,py) : fc.moveTo(px,py);
+    });
+    fc.strokeStyle = 'rgba(217,255,59,.55)';
+    fc.setLineDash([3,3]);
+    fc.lineWidth = 1;
+    fc.stroke();
+    fc.setLineDash([]);
+
+    /* labels */
+    fc.font = '8px "JetBrains Mono", monospace';
+    fc.fillStyle = 'rgba(244,243,238,.35)';
+    fc.fillText('1.0', 10, y0+3);
+    fc.fillText('0', 18, y1+3);
+    fc.fillStyle = 'rgba(217,255,59,.75)';
+    fc.fillText('— ENGAGEMENT', x1-96, y1+22);
+    fc.fillStyle = 'rgba(244,243,238,.32)';
+    fc.fillText('SESSIONS 01-12', x0, y1+22);
+
+    if (!reduce) requestAnimationFrame(drawFit);
+  }
+
+  try {
+    sizeViz(); drawPCB(); drawFit();
+    if (params.has('probe')) document.title = 'PROBE '+PW+'x'+PH+' pcb:'+pcb.width+'x'+pcb.height;
+  } catch(err){
+    document.title = 'PROBE-ERR ' + err.message;
+  }
+
+  /* deep link for stills: ?poster=1&scroll=1400 */
+  if (params.has('scroll')){
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const y = parseInt(params.get('scroll'),10) || 0;
+    document.documentElement.scrollTop = y;
+    document.body.scrollTop = y;
+    addEventListener('load', () => { document.documentElement.scrollTop = y; });
+  }
+})();
+</script>
+</body>
+</html>
